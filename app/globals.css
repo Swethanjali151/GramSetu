@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-ui: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif;
+
+  /* 9-step brand-tinted neutral scale (Light) */
+  --n-50: #f7f9f8;
+  --n-100: #eff3f1;
+  --n-200: #dfe7e4;
+  --n-300: #c6d3ce;
+  --n-400: #93a6a0;
+  --n-500: #647872;
+  --n-600: #495b56;
+  --n-700: #33433f;
+  --n-800: #1e2a27;
+  --n-900: #101917;
+
+  /* Surfaces & Borders */
+  --bg-canvas: var(--n-50);
+  --surface: #ffffff;
+  --surface-subtle: var(--n-100);
+  --surface-elevated: #ffffff;
+  --border: #d4dfdb;
+  --border-strong: #b4c4be;
+
+  /* Text */
+  --ink: #0f1b18;
+  --ink-muted: #455953;
+  --ink-subtle: #5d706a;
+
+  /* Primary & Single Accent */
+  --brand: #0f766e;
+  --brand-hover: #115e59;
+  --brand-soft: #e6f4f1;
+  --brand-ink: #ffffff;
+
+  --accent: #b45309;
+  --accent-hover: #92400e;
+  --accent-soft: #fef3c7;
+
+  /* Semantic */
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #a16207;
+  --warning-soft: #fef9c3;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --info: #0369a1;
+  --info-soft: #e0f2fe;
+
+  /* Prototype Banner */
+  --banner-bg: #fffbeb;
+  --banner-text: #78350f;
+
+  /* Shape & Depth */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(15, 27, 24, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(15, 27, 24, 0.09);
+  --shadow-lg: 0 16px 36px -12px rgba(15, 27, 24, 0.14);
+}
+
+html.dark {
+  /* 9-step brand-tinted neutral scale (Dark - intentionally designed, not inverted) */
+  --n-50: #0a1110;
+  --n-100: #111b19;
+  --n-200: #182523;
+  --n-300: #243431;
+  --n-400: #3d524e;
+  --n-500: #687e78;
+  --n-600: #93a7a1;
+  --n-700: #bccbc6;
+  --n-800: #dde6e3;
+  --n-900: #f2f6f5;
+
+  --bg-canvas: #0a1110;
+  --surface: #111b19;
+  --surface-subtle: #182523;
+  --surface-elevated: #162220;
+  --border: #253633;
+  --border-strong: #344a46;
+
+  --ink: #f1f5f4;
+  --ink-muted: #b2c2bd;
+  --ink-subtle: #8fa39d;
+
+  --brand: #2dd4bf;
+  --brand-hover: #5eead4;
+  --brand-soft: rgba(45, 212, 191, 0.14);
+  --brand-ink: #042420;
+
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+
+  --success: #4ade80;
+  --success-soft: rgba(34, 197, 94, 0.16);
+  --warning: #fbbf24;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.16);
+
+  --banner-bg: #1e180c;
+  --banner-text: #fde68a;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background-color 180ms ease-out, color 180ms ease-out;
+}
+
+/* Modular Type Scale (12, 14, 16, 18, 20, 24, 32, 40, 56) */
+.type-56 {
+  font-size: clamp(2.5rem, 4.5vw, 3.5rem); /* 40px -> 56px */
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.type-40 {
+  font-size: clamp(2rem, 3.5vw, 2.5rem); /* 32px -> 40px */
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.type-32 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem); /* 24px -> 32px */
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.type-24 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.type-20 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.type-18 {
+  font-size: 1.125rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.type-16 {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.type-14 {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.type-12 {
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+/* Multilingual script clearance: prevent Telugu/Devanagari matra clipping */
+html[lang='te'] h1,
+html[lang='te'] h2,
+html[lang='te'] h3,
+html[lang='hi'] h1,
+html[lang='hi'] h2,
+html[lang='hi'] h3 {
+  line-height: 1.28;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.ds-card-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.ds-focus {
+  outline: none;
+}
+.ds-focus:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
