@@ -40,10 +40,7 @@ export function HeroSection() {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
-                href="/report"
-                className={buttonClasses('primary', 'lg', 'w-full sm:w-auto')}
-              >
+              <Link href="/report" className={buttonClasses('primary', 'lg', 'w-full sm:w-auto')}>
                 <FilePlus2 className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>{tHome('submitButton')}</span>
               </Link>
@@ -78,10 +75,7 @@ export function HeroSection() {
                   placeholder={tHome('trackPlaceholder')}
                   className="ds-focus min-h-[48px] flex-1 rounded-sm border border-line bg-surface px-3.5 py-2 text-base text-ink placeholder:text-muted/70"
                 />
-                <button
-                  type="submit"
-                  className={buttonClasses('secondary', 'md', 'sm:w-auto')}
-                >
+                <button type="submit" className={buttonClasses('secondary', 'md', 'sm:w-auto')}>
                   <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{tHome('trackButton')}</span>
                 </button>

@@ -58,9 +58,25 @@ function StaticVillageIllustration() {
         opacity="0.28"
       />
       {/* Stylized village cottages & civic hall */}
-      <rect x="88" y="255" width="76" height="52" rx="4" fill="var(--surface)" stroke="var(--border)" />
+      <rect
+        x="88"
+        y="255"
+        width="76"
+        height="52"
+        rx="4"
+        fill="var(--surface)"
+        stroke="var(--border)"
+      />
       <polygon points="78,255 126,222 174,255" fill="var(--accent)" opacity="0.85" />
-      <rect x="448" y="182" width="118" height="72" rx="4" fill="var(--surface)" stroke="var(--border)" />
+      <rect
+        x="448"
+        y="182"
+        width="118"
+        height="72"
+        rx="4"
+        fill="var(--surface)"
+        stroke="var(--border)"
+      />
       <rect x="478" y="158" width="58" height="24" rx="4" fill="var(--brand)" opacity="0.85" />
       {/* Ascending escalation bridge curve */}
       <path

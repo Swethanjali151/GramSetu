@@ -6,12 +6,12 @@ import { getVerifiedPhoneFromCookies, hashPhoneIdentifier } from '@/server/otp';
 import { checkSameOriginCsrf } from '@/server/security';
 import { resolveStaffActor } from '@/server/staff-auth';
 
-const codeParamSchema = z.string().trim().regex(/^GS-\d{4}-\d{6}$/i);
+const codeParamSchema = z
+  .string()
+  .trim()
+  .regex(/^GS-\d{4}-\d{6}$/i);
 
-export async function POST(
-  request: Request,
-  context: { params: { code: string } },
-) {
+export async function POST(request: Request, context: { params: { code: string } }) {
   const csrfError = checkSameOriginCsrf(request);
   if (csrfError) return csrfError;
 
@@ -32,7 +32,10 @@ export async function POST(
   }
 
   if (!actorId) {
-    return NextResponse.json({ error: 'Authentication or OTP verification required.' }, { status: 401 });
+    return NextResponse.json(
+      { error: 'Authentication or OTP verification required.' },
+      { status: 401 },
+    );
   }
 
   let body: unknown;

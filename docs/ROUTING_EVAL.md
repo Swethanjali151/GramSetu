@@ -13,22 +13,22 @@
 
 ## Test Suite Coverage (30 Cases in `tests/unit/routing.test.ts`)
 
-| Group | Cases | Languages | Expected Outcome |
-| --- | --- | --- | --- |
-| Road Damage (#1–#3) | 3 | EN, HI, TE | Routed to Road Damage → Mandal Roads Officer (`confidence >= 0.5`) |
-| Drinking Water (#4–#6) | 3 | EN, HI, TE | Routed to Drinking Water → Village Water Officer (`0` hops) |
-| Streetlight (#7–#9) | 3 | EN, HI, TE | Routed to Streetlight Failure → Mandal Lighting Supervisor |
-| Electricity Outage (#10–#12) | 3 | EN, HI, TE | Routed to Electricity Outage → Mandal Line Inspector |
-| Ration Card (#13–#15) | 3 | EN, HI, TE | Routed to Ration Card & PDS → Mandal Civil Supplies Inspector |
-| Pension Delay (#16–#18) | 3 | EN, HI, TE | Routed to Pension Delay → Mandal Welfare Officer |
-| School Building (#19–#21) | 3 | EN, HI, TE | Routed to School Building → District Coordinator (`2` hops), including competing `पानी` keyword in #20 |
-| Hospital & PHC Staff (#22–#24) | 3 | EN, HI, TE | Routed to Hospital & PHC Staff → District PHC Officer (`2` hops) |
-| Transliteration & Typos (#25) | 1 | Romanized HI | `karent` + `transfarmer` → Electricity Outage |
-| Ambiguous / Low Confidence (#26) | 1 | EN | `"Water near the main road"` → tie drops `confidence < 0.5`, returns top 3 |
-| Out-of-Vocabulary Failure (#27) | 1 | EN | Indirect complaint returns `confidence = 0` (`needs_confirmation = true`) |
-| Explicit Category Override (#28) | 1 | EN | User-chosen `category_id` returns `confidence = 1` |
-| Jurisdiction Tree Walk (#29) | 1 | — | Verifies `0`, `1`, `2`-hop officer resolution and missing-ID `null` guard |
-| LLM Fallback Gate (#30) | 1 | EN | Verifies LLM stays off when `LLM_ROUTING=false` and activates only below `0.5` when `true` |
+| Group                            | Cases | Languages    | Expected Outcome                                                                                       |
+| -------------------------------- | ----- | ------------ | ------------------------------------------------------------------------------------------------------ |
+| Road Damage (#1–#3)              | 3     | EN, HI, TE   | Routed to Road Damage → Mandal Roads Officer (`confidence >= 0.5`)                                     |
+| Drinking Water (#4–#6)           | 3     | EN, HI, TE   | Routed to Drinking Water → Village Water Officer (`0` hops)                                            |
+| Streetlight (#7–#9)              | 3     | EN, HI, TE   | Routed to Streetlight Failure → Mandal Lighting Supervisor                                             |
+| Electricity Outage (#10–#12)     | 3     | EN, HI, TE   | Routed to Electricity Outage → Mandal Line Inspector                                                   |
+| Ration Card (#13–#15)            | 3     | EN, HI, TE   | Routed to Ration Card & PDS → Mandal Civil Supplies Inspector                                          |
+| Pension Delay (#16–#18)          | 3     | EN, HI, TE   | Routed to Pension Delay → Mandal Welfare Officer                                                       |
+| School Building (#19–#21)        | 3     | EN, HI, TE   | Routed to School Building → District Coordinator (`2` hops), including competing `पानी` keyword in #20 |
+| Hospital & PHC Staff (#22–#24)   | 3     | EN, HI, TE   | Routed to Hospital & PHC Staff → District PHC Officer (`2` hops)                                       |
+| Transliteration & Typos (#25)    | 1     | Romanized HI | `karent` + `transfarmer` → Electricity Outage                                                          |
+| Ambiguous / Low Confidence (#26) | 1     | EN           | `"Water near the main road"` → tie drops `confidence < 0.5`, returns top 3                             |
+| Out-of-Vocabulary Failure (#27)  | 1     | EN           | Indirect complaint returns `confidence = 0` (`needs_confirmation = true`)                              |
+| Explicit Category Override (#28) | 1     | EN           | User-chosen `category_id` returns `confidence = 1`                                                     |
+| Jurisdiction Tree Walk (#29)     | 1     | —            | Verifies `0`, `1`, `2`-hop officer resolution and missing-ID `null` guard                              |
+| LLM Fallback Gate (#30)          | 1     | EN           | Verifies LLM stays off when `LLM_ROUTING=false` and activates only below `0.5` when `true`             |
 
 ## Honest Failure Modes & Limitations
 
@@ -39,9 +39,9 @@
    - Input: `"Water near the main road"` (could be a burst water pipe or waterlogging on a damaged road).
    - Offline result: `drinking_water` (`1.0`) ties `road_damage` (`1.0`), yielding `confidence ≈ 0.32 < 0.5`. The classifier refuses to auto-route blindly and returns the top 3 categories for citizen confirmation.
 3. **Cross-language Romanized homographs:**
-   - `"badi"` means *school* in Telugu (`బడి`) and *big* in Hindi (`बड़ी`). A Romanized Hindi phrase like `"badi samasya hai, pani nahi aa raha"` triggers both `school_building` (`badi`) and `drinking_water` (`pani`), reducing confidence below `0.5` instead of cleanly picking water.
+   - `"badi"` means _school_ in Telugu (`బడి`) and _big_ in Hindi (`बड़ी`). A Romanized Hindi phrase like `"badi samasya hai, pani nahi aa raha"` triggers both `school_building` (`badi`) and `drinking_water` (`pani`), reducing confidence below `0.5` instead of cleanly picking water.
 4. **Unseen regional phrasing / multi-word inflections:**
-   - Multi-word phrases (e.g., `"రేషన్ కార్డు"`) require exact space-delimited phrase matching unless single-word keywords (like `"రేషన్"` or `"బియ్యం"`) are also present. Unseen Telugu phrases such as `"చౌక ధరల దుకాణం మూసి ఉంది"` (*fair price shop is closed*) will miss (`confidence = 0`) until added to `categories.keywords[]`.
+   - Multi-word phrases (e.g., `"రేషన్ కార్డు"`) require exact space-delimited phrase matching unless single-word keywords (like `"రేషన్"` or `"బియ్యం"`) are also present. Unseen Telugu phrases such as `"చౌక ధరల దుకాణం మూసి ఉంది"` (_fair price shop is closed_) will miss (`confidence = 0`) until added to `categories.keywords[]`.
 5. **No semantic negation handling:**
    - Negative mentions like `"not a water issue, power is out"` still award `1.0` to `"water"` alongside `"power"`, slightly lowering margin dominance.
 

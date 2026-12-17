@@ -96,7 +96,11 @@ for (const flow of LANGUAGE_FLOWS) {
     await expect(page.getByText(flow.bannerText)).toBeVisible();
 
     // 2. Unauthenticated citizen tapping Report is redirected to /login?next=/report
-    await page.locator('#main-content').getByRole('link', { name: flow.reportLink }).first().click();
+    await page
+      .locator('#main-content')
+      .getByRole('link', { name: flow.reportLink })
+      .first()
+      .click();
     await expect(page).toHaveURL(/\/login\?next=%2Freport/);
 
     // 3. Log in with phone + OTP -> redirected back to /report

@@ -3,11 +3,7 @@
 import { Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
-import {
-  buttonClasses,
-  type ButtonSize,
-  type ButtonVariant,
-} from '@/components/ui/buttonStyles';
+import { buttonClasses, type ButtonSize, type ButtonVariant } from '@/components/ui/buttonStyles';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

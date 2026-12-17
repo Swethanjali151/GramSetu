@@ -1,14 +1,6 @@
 'use client';
 
-import {
-  CheckCircle2,
-  Clock,
-  Inbox,
-  IndianRupee,
-  Lock,
-  Plus,
-  Trash2,
-} from 'lucide-react';
+import { CheckCircle2, Clock, Inbox, IndianRupee, Lock, Plus, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { DemoStaffSwitcher } from '@/components/DemoStaffSwitcher';
@@ -441,7 +433,11 @@ export function OfficerDashboardClient({ categories, villages }: OfficerDashboar
       />
 
       {authRequired ? (
-        <Card padding="sm" role="alert" className="border-accent bg-accent-soft text-sm font-medium text-ink">
+        <Card
+          padding="sm"
+          role="alert"
+          className="border-accent bg-accent-soft text-sm font-medium text-ink"
+        >
           {t('authRequiredBanner')}
         </Card>
       ) : null}
@@ -453,7 +449,9 @@ export function OfficerDashboardClient({ categories, villages }: OfficerDashboar
           <p className="type-24 mt-1 text-ink tabular-nums">{totalCount}</p>
         </Card>
         <Card padding="sm">
-          <p className="type-12 font-semibold uppercase tracking-wider text-muted">Urgent / Overdue</p>
+          <p className="type-12 font-semibold uppercase tracking-wider text-muted">
+            Urgent / Overdue
+          </p>
           <p className="type-24 mt-1 text-danger tabular-nums">{urgentCount}</p>
         </Card>
         <Card padding="sm">
@@ -688,7 +686,9 @@ export function OfficerDashboardClient({ categories, villages }: OfficerDashboar
                   <Button
                     variant="primary"
                     size="sm"
-                    onClick={() => runAction({ action: 'acknowledge', note: actionNote || undefined })}
+                    onClick={() =>
+                      runAction({ action: 'acknowledge', note: actionNote || undefined })
+                    }
                   >
                     {t('acknowledgeBtn')}
                   </Button>
@@ -932,7 +932,10 @@ export function OfficerDashboardClient({ categories, villages }: OfficerDashboar
                   </ul>
                 ) : null}
 
-                <form onSubmit={handleAppendCostEntry} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <form
+                  onSubmit={handleAppendCostEntry}
+                  className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+                >
                   <Input
                     id="cost-entry-amount"
                     type="number"

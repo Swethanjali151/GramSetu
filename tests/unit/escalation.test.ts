@@ -62,68 +62,70 @@ function createInMemoryStore(options?: { omitOfficersAtLevels?: number[] }): {
     [6, 30],
   ];
 
-  const allOfficers: EscalationOfficerMeta[] = [
-    {
-      id: 'off-l1',
-      profile_id: null,
-      department_id: DEPT_WATER,
-      jurisdiction_id: JUR.VILLAGE,
-      level: 1,
-      designation: 'L1 Village Water Tech (Fictional)',
-      email: 'l1@example.test',
-      office_type: 'officer',
-    },
-    {
-      id: 'off-l2',
-      profile_id: null,
-      department_id: DEPT_WATER,
-      jurisdiction_id: JUR.MANDAL,
-      level: 2,
-      designation: 'L2 Mandal Water Officer (Fictional)',
-      email: 'l2@example.test',
-      office_type: 'officer',
-    },
-    {
-      id: 'off-l3',
-      profile_id: null,
-      department_id: DEPT_WATER,
-      jurisdiction_id: JUR.DISTRICT,
-      level: 3,
-      designation: 'L3 District Water Engineer (Fictional)',
-      email: 'l3@example.test',
-      office_type: 'officer',
-    },
-    {
-      id: 'off-l4',
-      profile_id: null,
-      department_id: DEPT_WATER,
-      jurisdiction_id: JUR.STATE,
-      level: 4,
-      designation: 'L4 Head of Rural Water Dept (Fictional)',
-      email: 'l4@example.test',
-      office_type: 'officer',
-    },
-    {
-      id: 'off-l5',
-      profile_id: null,
-      department_id: null,
-      jurisdiction_id: JUR.STATE,
-      level: 5,
-      designation: 'L5 Minister Office (Fictional)',
-      email: 'l5@example.test',
-      office_type: 'minister_office',
-    },
-    {
-      id: 'off-l6',
-      profile_id: null,
-      department_id: null,
-      jurisdiction_id: JUR.STATE,
-      level: 6,
-      designation: 'L6 CM Office (Fictional)',
-      email: 'l6@example.test',
-      office_type: 'cm_office',
-    },
-  ].filter((o) => !omitLevels.has(o.level));
+  const allOfficers: EscalationOfficerMeta[] = (
+    [
+      {
+        id: 'off-l1',
+        profile_id: null,
+        department_id: DEPT_WATER,
+        jurisdiction_id: JUR.VILLAGE,
+        level: 1,
+        designation: 'L1 Village Water Tech (Fictional)',
+        email: 'l1@example.test',
+        office_type: 'officer',
+      },
+      {
+        id: 'off-l2',
+        profile_id: null,
+        department_id: DEPT_WATER,
+        jurisdiction_id: JUR.MANDAL,
+        level: 2,
+        designation: 'L2 Mandal Water Officer (Fictional)',
+        email: 'l2@example.test',
+        office_type: 'officer',
+      },
+      {
+        id: 'off-l3',
+        profile_id: null,
+        department_id: DEPT_WATER,
+        jurisdiction_id: JUR.DISTRICT,
+        level: 3,
+        designation: 'L3 District Water Engineer (Fictional)',
+        email: 'l3@example.test',
+        office_type: 'officer',
+      },
+      {
+        id: 'off-l4',
+        profile_id: null,
+        department_id: DEPT_WATER,
+        jurisdiction_id: JUR.STATE,
+        level: 4,
+        designation: 'L4 Head of Rural Water Dept (Fictional)',
+        email: 'l4@example.test',
+        office_type: 'officer',
+      },
+      {
+        id: 'off-l5',
+        profile_id: null,
+        department_id: null,
+        jurisdiction_id: JUR.STATE,
+        level: 5,
+        designation: 'L5 Minister Office (Fictional)',
+        email: 'l5@example.test',
+        office_type: 'minister_office',
+      },
+      {
+        id: 'off-l6',
+        profile_id: null,
+        department_id: null,
+        jurisdiction_id: JUR.STATE,
+        level: 6,
+        designation: 'L6 CM Office (Fictional)',
+        email: 'l6@example.test',
+        office_type: 'cm_office',
+      },
+    ] satisfies EscalationOfficerMeta[]
+  ).filter((o) => !omitLevels.has(o.level));
 
   const t0 = new Date('2026-12-01T00:00:00Z');
   const state: InMemoryState = {
@@ -166,7 +168,9 @@ function createInMemoryStore(options?: { omitOfficersAtLevels?: number[] }): {
     ],
     officers: allOfficers,
     deptAdmins: [{ id: ADMIN_1, full_name: 'Fictional Dept Admin', role: 'dept_admin' }],
-    citizens: new Map([[CITIZEN_1, { full_name: 'Fictional Citizen', consent_public_identity: false }]]),
+    citizens: new Map([
+      [CITIZEN_1, { full_name: 'Fictional Citizen', consent_public_identity: false }],
+    ]),
   };
 
   const store: EscalationStore = {
@@ -294,12 +298,14 @@ describe('escalation engine state machine', () => {
 
     expect(
       notifications.some(
-        (n) => n.recipientType === 'officer' && n.recipientId === 'off-l2' && n.kind === 'escalated',
+        (n) =>
+          n.recipientType === 'officer' && n.recipientId === 'off-l2' && n.kind === 'escalated',
       ),
     ).toBe(true);
     expect(
       notifications.some(
-        (n) => n.recipientType === 'citizen' && n.recipientId === CITIZEN_1 && n.kind === 'escalated',
+        (n) =>
+          n.recipientType === 'citizen' && n.recipientId === CITIZEN_1 && n.kind === 'escalated',
       ),
     ).toBe(true);
   });
@@ -368,7 +374,11 @@ describe('escalation engine state machine', () => {
 
     const res = await runEscalationBatch(store, {
       now: addDays(t0, 8),
-      hooks: { notify: (m) => notifications.push(m) },
+      hooks: {
+        notify: (m) => {
+          notifications.push(m);
+        },
+      },
     });
 
     expect(res.escalatedIds).toEqual([GRIEVANCE_1]);
@@ -380,7 +390,8 @@ describe('escalation engine state machine', () => {
     expect(updated.fallback_admin_id).toBe(ADMIN_1);
     expect(
       notifications.some(
-        (n) => n.recipientType === 'dept_admin' && n.recipientId === ADMIN_1 && n.kind === 'escalated',
+        (n) =>
+          n.recipientType === 'dept_admin' && n.recipientId === ADMIN_1 && n.kind === 'escalated',
       ),
     ).toBe(true);
   });

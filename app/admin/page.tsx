@@ -35,7 +35,10 @@ export default async function AdminPage() {
   }));
 
   return (
-    <main id="main-content" className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
+    <main
+      id="main-content"
+      className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12"
+    >
       <Breadcrumbs
         items={[{ label: tCommon('backHome'), href: '/' }, { label: tHome('adminLink') }]}
       />

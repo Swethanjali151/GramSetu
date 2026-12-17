@@ -3,7 +3,10 @@ import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Badge, Breadcrumbs, Card, EmptyState } from '@/components/ui';
 import { DEFAULT_LOCALE, isLocale, type Locale } from '@/lib/i18n/locales';
-import { listPublicPendingTooLong, type PendingDisclosureItem } from '@/server/grievance-repository';
+import {
+  listPublicPendingTooLong,
+  type PendingDisclosureItem,
+} from '@/server/grievance-repository';
 
 function getCategoryLabel(item: PendingDisclosureItem, locale: Locale): string {
   if (locale === 'te') return item.category_name_te;

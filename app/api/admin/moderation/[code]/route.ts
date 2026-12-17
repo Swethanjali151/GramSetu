@@ -6,12 +6,12 @@ import { checkSameOriginCsrf } from '@/server/security';
 import { staffErrorResponse } from '@/server/staff-api-helpers';
 import { resolveStaffActor } from '@/server/staff-auth';
 
-const codeParamSchema = z.string().trim().regex(/^GS-\d{4}-\d{6}$/i);
+const codeParamSchema = z
+  .string()
+  .trim()
+  .regex(/^GS-\d{4}-\d{6}$/i);
 
-export async function POST(
-  request: Request,
-  context: { params: { code: string } },
-) {
+export async function POST(request: Request, context: { params: { code: string } }) {
   const csrfError = checkSameOriginCsrf(request);
   if (csrfError) return csrfError;
 

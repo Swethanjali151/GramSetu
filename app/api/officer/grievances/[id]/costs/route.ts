@@ -10,10 +10,7 @@ import { staffErrorResponse } from '@/server/staff-api-helpers';
 import { assertOfficerCanActOnGrievance, resolveStaffActor } from '@/server/staff-auth';
 import { getStaffWorkspaceStore } from '@/server/staff-service';
 
-export async function GET(
-  _request: Request,
-  context: { params: { id: string } },
-) {
+export async function GET(_request: Request, context: { params: { id: string } }) {
   try {
     const actor = await resolveStaffActor();
     const store = getStaffWorkspaceStore();
@@ -33,10 +30,7 @@ export async function GET(
   }
 }
 
-export async function POST(
-  request: Request,
-  context: { params: { id: string } },
-) {
+export async function POST(request: Request, context: { params: { id: string } }) {
   const csrfError = checkSameOriginCsrf(request);
   if (csrfError) return csrfError;
 

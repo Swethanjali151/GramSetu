@@ -126,7 +126,9 @@ body {
   font-family: var(--font-ui);
   font-size: 16px;
   line-height: 1.5;
-  transition: background-color 180ms ease-out, color 180ms ease-out;
+  transition:
+    background-color 180ms ease-out,
+    color 180ms ease-out;
 }
 
 /* Modular Type Scale (12, 14, 16, 18, 20, 24, 32, 40, 56) */

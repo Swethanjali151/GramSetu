@@ -7,10 +7,7 @@ import {
   verifyMediaAccessToken,
 } from '@/server/media-service';
 
-export async function GET(
-  request: NextRequest,
-  context: { params: { photoId: string } },
-) {
+export async function GET(request: NextRequest, context: { params: { photoId: string } }) {
   const photoId = context.params.photoId;
   const exp = request.nextUrl.searchParams.get('exp');
   const sig = request.nextUrl.searchParams.get('sig');

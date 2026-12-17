@@ -1,12 +1,13 @@
 import { NextResponse } from 'next/server';
-import { approveAndSendMediaAlert, getGlobalMediaAlertStore, MediaAlertError } from '@/server/mediaAlert';
+import {
+  approveAndSendMediaAlert,
+  getGlobalMediaAlertStore,
+  MediaAlertError,
+} from '@/server/mediaAlert';
 import { staffErrorResponse } from '@/server/staff-api-helpers';
 import { assertAdminRole, resolveStaffActor } from '@/server/staff-auth';
 
-export async function POST(
-  _request: Request,
-  context: { params: { id: string } },
-) {
+export async function POST(_request: Request, context: { params: { id: string } }) {
   try {
     const actor = await resolveStaffActor();
     assertAdminRole(actor);

@@ -12,6 +12,7 @@ Rural citizens often do not know which government department or field officer is
 ## Solution
 
 **GramSetu** is a mobile-first, low-literacy-friendly grievance portal in **Telugu, Hindi, and English** that:
+
 1. Accepts complaints via **voice or text**, compressed photos, and village/GPS selection after **OTP phone verification**.
 2. Automatically classifies the complaint and routes it to the responsible **Level 1 field officer** for that village/mandal/district.
 3. Enforces a **database-configurable, time-bound escalation ladder** (`7d → 7d → 7d → 45d → 60d → 30d` defaults) with an immutable audit trail, `need_info` SLA pauses, duplicate consolidation (`Support this existing complaint`), and factual post-Level-6 public disclosures.
@@ -69,29 +70,29 @@ npm install && cp .env.example .env.local
 npm run dev
 ```
 
-*(On Windows PowerShell, replace `cp .env.example .env.local` with `Copy-Item .env.example .env.local`.)*
+_(On Windows PowerShell, replace `cp .env.example .env.local` with `Copy-Item .env.example .env.local`.)_
 Open [http://localhost:3000](http://localhost:3000) (or [http://localhost:3000/demo](http://localhost:3000/demo) after setting `DEMO_MODE=true` in `.env.local`).
 
 ---
 
 ## Environment Variables (`.env.example`)
 
-| Variable | Required | Default | Purpose |
-| --- | --- | --- | --- |
-| `NEXT_PUBLIC_APP_URL` | Yes | `http://localhost:3000` | Public base URL used in media press-note links |
-| `NEXT_PUBLIC_DEFAULT_LOCALE` | Yes | `en` | Default UI locale (`en`, `hi`, or `te`) |
-| `NEXT_PUBLIC_SUPABASE_URL` | For Supabase | Placeholder in `.env.example` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | For Supabase | Placeholder in `.env.example` | Supabase browser anon key |
-| `SUPABASE_SERVICE_ROLE_KEY` | For Supabase | Placeholder in `.env.example` | Server-only key for cron & admin services |
-| `CRON_SECRET` | Yes (prod) | Random string | Bearer token authorizing `/api/cron/escalate` |
-| `RESEND_API_KEY` | Optional | Empty | Enables real email delivery via Resend REST API |
-| `RESEND_FROM_EMAIL` | Optional | `GramSetu <noreply@gramsetu.example>` | Sender address for Resend emails |
-| `MEDIA_ALERT_REQUIRES_APPROVAL` | Optional | `true` | Requires admin approval before sending media alerts |
-| `MEDIA_ALERT_DAILY_LIMIT` | Optional | `10` | Max media alert dispatches per UTC day |
-| `DEMO_MODE` / `ENABLE_DEMO_MODE` | Optional | `false` | Enables `/demo` panel & time simulation (blocked in `production`) |
-| `DEMO_TIME_MULTIPLIER` | Optional | `1` | Clock speed multiplier in non-production demo mode |
-| `LLM_ROUTING` | Optional | `false` | Enables LLM fallback when keyword confidence `< 0.5` |
-| `CLASSIFIER_API_KEY` | Optional | Empty | API key used only if `LLM_ROUTING=true` |
+| Variable                         | Required     | Default                               | Purpose                                                           |
+| -------------------------------- | ------------ | ------------------------------------- | ----------------------------------------------------------------- |
+| `NEXT_PUBLIC_APP_URL`            | Yes          | `http://localhost:3000`               | Public base URL used in media press-note links                    |
+| `NEXT_PUBLIC_DEFAULT_LOCALE`     | Yes          | `en`                                  | Default UI locale (`en`, `hi`, or `te`)                           |
+| `NEXT_PUBLIC_SUPABASE_URL`       | For Supabase | Placeholder in `.env.example`         | Supabase project URL                                              |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY`  | For Supabase | Placeholder in `.env.example`         | Supabase browser anon key                                         |
+| `SUPABASE_SERVICE_ROLE_KEY`      | For Supabase | Placeholder in `.env.example`         | Server-only key for cron & admin services                         |
+| `CRON_SECRET`                    | Yes (prod)   | Random string                         | Bearer token authorizing `/api/cron/escalate`                     |
+| `RESEND_API_KEY`                 | Optional     | Empty                                 | Enables real email delivery via Resend REST API                   |
+| `RESEND_FROM_EMAIL`              | Optional     | `GramSetu <noreply@gramsetu.example>` | Sender address for Resend emails                                  |
+| `MEDIA_ALERT_REQUIRES_APPROVAL`  | Optional     | `true`                                | Requires admin approval before sending media alerts               |
+| `MEDIA_ALERT_DAILY_LIMIT`        | Optional     | `10`                                  | Max media alert dispatches per UTC day                            |
+| `DEMO_MODE` / `ENABLE_DEMO_MODE` | Optional     | `false`                               | Enables `/demo` panel & time simulation (blocked in `production`) |
+| `DEMO_TIME_MULTIPLIER`           | Optional     | `1`                                   | Clock speed multiplier in non-production demo mode                |
+| `LLM_ROUTING`                    | Optional     | `false`                               | Enables LLM fallback when keyword confidence `< 0.5`              |
+| `CLASSIFIER_API_KEY`             | Optional     | Empty                                 | API key used only if `LLM_ROUTING=true`                           |
 
 ---
 

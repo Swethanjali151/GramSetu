@@ -6,15 +6,15 @@
 
 ## 1. Data Collected
 
-| Data Element | Purpose | Publicly Visible? |
-| --- | --- | --- |
-| Citizen mobile number | OTP verification & daily rate limiting (`5/day/phone`) | **No** (stored/hashed with HMAC-SHA256 for deduplication; never shown publicly) |
-| Citizen name | Optional reporter attribution | **No**, unless `consent_public_identity = true` |
-| Problem description, category, language | Department classification & officer action | Title/category shown on public tracker; citizen identity stripped |
-| Village / Mandal / District | Jurisdiction routing & analytics | Public tracker & media alerts show **Mandal / District only** |
-| Optional GPS coordinates (`lat`, `lng`) | Field inspection pinpoint for assigned officer | **No** (excluded from `public_grievances` and `media_alerts`) |
-| Optional photo attachment | Visual proof of problem or resolution | Client-compressed JPEG/PNG/WebP (`<= 300 KB`); excluded from public lists |
-| Audit events (`grievance_events`) | Accountability timeline | Sanitised event types/dates shown; actor PII omitted publicly |
+| Data Element                            | Purpose                                                | Publicly Visible?                                                               |
+| --------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Citizen mobile number                   | OTP verification & daily rate limiting (`5/day/phone`) | **No** (stored/hashed with HMAC-SHA256 for deduplication; never shown publicly) |
+| Citizen name                            | Optional reporter attribution                          | **No**, unless `consent_public_identity = true`                                 |
+| Problem description, category, language | Department classification & officer action             | Title/category shown on public tracker; citizen identity stripped               |
+| Village / Mandal / District             | Jurisdiction routing & analytics                       | Public tracker & media alerts show **Mandal / District only**                   |
+| Optional GPS coordinates (`lat`, `lng`) | Field inspection pinpoint for assigned officer         | **No** (excluded from `public_grievances` and `media_alerts`)                   |
+| Optional photo attachment               | Visual proof of problem or resolution                  | Client-compressed JPEG/PNG/WebP (`<= 300 KB`); excluded from public lists       |
+| Audit events (`grievance_events`)       | Accountability timeline                                | Sanitised event types/dates shown; actor PII omitted publicly                   |
 
 ---
 
@@ -29,14 +29,14 @@
 
 ## 3. Who Can See What (Access Matrix)
 
-| Role | `grievances` | `public_grievances` | `grievance_events` | `media_contacts` / `media_alerts` | Moderation / Admin |
-| --- | --- | --- | --- | --- | --- |
-| **Public / Anon** | Blocked (`REVOKE ALL`) | Read sanitised view (no PII/GPS) | Blocked | Blocked | Blocked |
-| **Citizen** | Own rows only (`citizen_id = auth.uid()`) | Read sanitised view | Events for own grievances only | Blocked | Can flag abuse (if OTP-verified) |
-| **Officer (L1–L6)** | Assigned level + department + jurisdiction subtree only | Read sanitised view | Events for accessible grievances | Blocked | Can flag abuse |
-| **Dept Admin** | All rows in their department | Read sanitised view | Department events | Review & approve drafts | Reassign, edit SLAs (audited), moderate flags |
-| **Super Admin** | All rows | Read sanitised view | All events | Full access | Full moderation, analytics, CSV export |
-| **Opted-in Media** | Blocked | Read sanitised view | Blocked | Receive approved factual press notes only (`opted_in = true`) | Blocked |
+| Role                | `grievances`                                            | `public_grievances`              | `grievance_events`               | `media_contacts` / `media_alerts`                             | Moderation / Admin                            |
+| ------------------- | ------------------------------------------------------- | -------------------------------- | -------------------------------- | ------------------------------------------------------------- | --------------------------------------------- |
+| **Public / Anon**   | Blocked (`REVOKE ALL`)                                  | Read sanitised view (no PII/GPS) | Blocked                          | Blocked                                                       | Blocked                                       |
+| **Citizen**         | Own rows only (`citizen_id = auth.uid()`)               | Read sanitised view              | Events for own grievances only   | Blocked                                                       | Can flag abuse (if OTP-verified)              |
+| **Officer (L1–L6)** | Assigned level + department + jurisdiction subtree only | Read sanitised view              | Events for accessible grievances | Blocked                                                       | Can flag abuse                                |
+| **Dept Admin**      | All rows in their department                            | Read sanitised view              | Department events                | Review & approve drafts                                       | Reassign, edit SLAs (audited), moderate flags |
+| **Super Admin**     | All rows                                                | Read sanitised view              | All events                       | Full access                                                   | Full moderation, analytics, CSV export        |
+| **Opted-in Media**  | Blocked                                                 | Read sanitised view              | Blocked                          | Receive approved factual press notes only (`opted_in = true`) | Blocked                                       |
 
 ---
 

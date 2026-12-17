@@ -1,9 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import {
-  getDashboardPathForRole,
-  USER_SESSION_COOKIE,
-  verifySessionToken,
-} from '@/lib/auth/token';
+import { getDashboardPathForRole, USER_SESSION_COOKIE, verifySessionToken } from '@/lib/auth/token';
 
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

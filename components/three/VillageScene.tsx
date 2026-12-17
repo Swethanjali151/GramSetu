@@ -298,8 +298,7 @@ function VillageStream({ palette }: { palette: ScenePalette }) {
   useFrame((state) => {
     if (!waterRef.current) return;
     waterRef.current.emissiveIntensity =
-      (palette.windowIntensity > 1 ? 0.32 : 0.14) +
-      Math.sin(state.clock.elapsedTime * 1.4) * 0.05;
+      (palette.windowIntensity > 1 ? 0.32 : 0.14) + Math.sin(state.clock.elapsedTime * 1.4) * 0.05;
   });
 
   return (
@@ -334,9 +333,9 @@ function SoftFireflies({
       const seed1 = Math.sin(i * 12.9898) * 43758.5453;
       const seed2 = Math.sin(i * 78.233) * 43758.5453;
       const seed3 = Math.sin(i * 39.425) * 43758.5453;
-      arr[i * 3] = ((seed1 - Math.floor(seed1)) - 0.5) * 20;
+      arr[i * 3] = (seed1 - Math.floor(seed1) - 0.5) * 20;
       arr[i * 3 + 1] = (seed2 - Math.floor(seed2)) * 4.4 - 0.8;
-      arr[i * 3 + 2] = ((seed3 - Math.floor(seed3)) - 0.5) * 14;
+      arr[i * 3 + 2] = (seed3 - Math.floor(seed3) - 0.5) * 14;
     }
     return arr;
   }, []);
@@ -464,8 +463,18 @@ function VillageWorld({ theme }: { theme: ThemeMode }) {
       />
 
       {/* Layered mountain horizons */}
-      <DistantMountainRange zPos={-19} heightScale={3.4} seedOffset={0.6} color={palette.ridgeFar} />
-      <DistantMountainRange zPos={-13} heightScale={2.2} seedOffset={2.4} color={palette.ridgeNear} />
+      <DistantMountainRange
+        zPos={-19}
+        heightScale={3.4}
+        seedOffset={0.6}
+        color={palette.ridgeFar}
+      />
+      <DistantMountainRange
+        zPos={-13}
+        heightScale={2.2}
+        seedOffset={2.4}
+        color={palette.ridgeNear}
+      />
 
       {/* Sculpted ground, winding village road & shimmering stream */}
       <SculptedTerrain palette={palette} />
@@ -535,9 +544,24 @@ function VillageWorld({ theme }: { theme: ThemeMode }) {
       <VillageTree position={at(6.1, 2.45)} scale={1.05} variant="gold" palette={palette} />
       <VillageTree position={at(-5.2, -3.5)} scale={1.3} variant="neem" palette={palette} />
 
-      <PalmTree position={at(-2.05, getStreamCenterZ(-2.05) + 0.85)} rotationY={0.5} scale={0.95} palette={palette} />
-      <PalmTree position={at(1.25, getStreamCenterZ(1.25) - 0.9)} rotationY={-0.8} scale={1.05} palette={palette} />
-      <PalmTree position={at(4.5, getStreamCenterZ(4.5) + 0.9)} rotationY={1.1} scale={0.9} palette={palette} />
+      <PalmTree
+        position={at(-2.05, getStreamCenterZ(-2.05) + 0.85)}
+        rotationY={0.5}
+        scale={0.95}
+        palette={palette}
+      />
+      <PalmTree
+        position={at(1.25, getStreamCenterZ(1.25) - 0.9)}
+        rotationY={-0.8}
+        scale={1.05}
+        palette={palette}
+      />
+      <PalmTree
+        position={at(4.5, getStreamCenterZ(4.5) + 0.9)}
+        rotationY={1.1}
+        scale={0.9}
+        palette={palette}
+      />
 
       {/* Ascending GramSetu Escalation Light Bridge & Civic Hall */}
       <EscalationBridge palette={palette} />

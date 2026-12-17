@@ -7,8 +7,7 @@ export async function GET(request: Request) {
     const user = await requireSessionUser();
     const { searchParams } = new URL(request.url);
     const requestedRecipientId = searchParams.get('recipientId') || undefined;
-    const recipientId =
-      user.role === 'super_admin' ? requestedRecipientId : user.id;
+    const recipientId = user.role === 'super_admin' ? requestedRecipientId : user.id;
     const items = await getNotificationCentreStore().listForRecipient(recipientId);
     return NextResponse.json({ items });
   } catch (err) {

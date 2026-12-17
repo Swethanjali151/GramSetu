@@ -112,7 +112,10 @@ export function VoiceInputButton({ locale, onTranscript }: VoiceInputButtonProps
 
   if (!supported) {
     return (
-      <p role="status" className="rounded-md border border-line bg-subtle px-4 py-3 text-sm text-muted">
+      <p
+        role="status"
+        className="rounded-md border border-line bg-subtle px-4 py-3 text-sm text-muted"
+      >
         {t('voiceUnsupported')}
       </p>
     );

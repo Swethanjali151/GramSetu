@@ -17,12 +17,7 @@ export const LEVEL_LABELS: Record<number, string> = {
 };
 
 export type GrievanceStatus =
-  | 'open'
-  | 'in_progress'
-  | 'need_info'
-  | 'resolved'
-  | 'closed'
-  | 'public_disclosure';
+  'open' | 'in_progress' | 'need_info' | 'resolved' | 'closed' | 'public_disclosure';
 
 export type GrievanceEventType =
   | 'created'
@@ -227,7 +222,11 @@ export function getDemoTimeMultiplier(): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
 }
 
-export function getSimulatedNow(realNow: Date, anchor: Date, multiplier = getDemoTimeMultiplier()): Date {
+export function getSimulatedNow(
+  realNow: Date,
+  anchor: Date,
+  multiplier = getDemoTimeMultiplier(),
+): Date {
   if (multiplier <= 1) {
     return realNow;
   }
@@ -368,8 +367,7 @@ export async function runEscalationBatch(
     ]);
 
     const sortedClaimed = [...claimed].sort(
-      (a, b) =>
-        computeEscalationPriorityScore(b, now) - computeEscalationPriorityScore(a, now),
+      (a, b) => computeEscalationPriorityScore(b, now) - computeEscalationPriorityScore(a, now),
     );
 
     for (const grievance of sortedClaimed) {
@@ -712,10 +710,7 @@ export async function resolveGrievance(
     throw new EscalationDomainError('NOT_FOUND', 'Grievance not found');
   }
   if (grievance.status === 'closed' || grievance.status === 'resolved') {
-    throw new EscalationDomainError(
-      'INVALID_STATE',
-      `Grievance is already '${grievance.status}'`,
-    );
+    throw new EscalationDomainError('INVALID_STATE', `Grievance is already '${grievance.status}'`);
   }
 
   const updated = await store.updateGrievance(grievance.id, {
@@ -882,9 +877,7 @@ export async function simulateDaysForGrievance(
     sla_paused_at: grievance.sla_paused_at
       ? new Date(grievance.sla_paused_at.getTime() - shiftMs)
       : null,
-    resolved_at: grievance.resolved_at
-      ? new Date(grievance.resolved_at.getTime() - shiftMs)
-      : null,
+    resolved_at: grievance.resolved_at ? new Date(grievance.resolved_at.getTime() - shiftMs) : null,
   });
 
   const batchResult = await runEscalationBatch(store, {
@@ -1025,7 +1018,9 @@ export function createSupabaseEscalationStore(): EscalationStore {
     async getOfficers() {
       const { data, error } = await supabase
         .from('officers')
-        .select('id, profile_id, department_id, jurisdiction_id, level, designation, email, office_type');
+        .select(
+          'id, profile_id, department_id, jurisdiction_id, level, designation, email, office_type',
+        );
       if (error) throw new Error(`getOfficers failed: ${error.message}`);
       return (data ?? []) as EscalationOfficerMeta[];
     },

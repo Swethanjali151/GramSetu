@@ -37,9 +37,7 @@ export function LanguageSwitcher({ currentLocale, label }: LanguageSwitcherProps
             onClick={() => selectLocale(locale)}
             aria-pressed={isActive}
             className={`ds-focus min-h-[36px] rounded-sm px-2.5 py-1 text-xs font-medium transition-colors duration-150 sm:px-3 sm:text-sm ${
-              isActive
-                ? 'bg-surface text-ink shadow-sm'
-                : 'text-muted hover:text-ink'
+              isActive ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'
             }`}
           >
             {LOCALE_LABELS[locale]}

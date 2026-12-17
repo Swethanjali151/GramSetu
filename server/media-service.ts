@@ -58,18 +58,14 @@ const LOCALIZED_MEDIA_ERRORS: Record<
     maxFour: 'You can upload at most 4 photos for this section.',
   },
   hi: {
-    invalidSignatureImage:
-      'अमान्य फ़ाइल। केवल असली JPEG, PNG या WebP फ़ोटो ही स्वीकार की जाती हैं।',
-    invalidSignatureReceipt:
-      'अमान्य रसीद फ़ाइल। केवल JPEG, PNG, WebP या PDF ही अपलोड करें।',
+    invalidSignatureImage: 'अमान्य फ़ाइल। केवल असली JPEG, PNG या WebP फ़ोटो ही स्वीकार की जाती हैं।',
+    invalidSignatureReceipt: 'अमान्य रसीद फ़ाइल। केवल JPEG, PNG, WebP या PDF ही अपलोड करें।',
     tooLarge: 'फ़ाइल 5 MB से बड़ी है। कृपया छोटी फ़ोटो चुनें।',
     maxFour: 'आप इस भाग में अधिकतम 4 फ़ोटो ही अपलोड कर सकते हैं।',
   },
   te: {
-    invalidSignatureImage:
-      'చెల్లని ఫైల్. అసలైన JPEG, PNG లేదా WebP ఫోటోలు మాత్రమే అనుమతించబడతాయి.',
-    invalidSignatureReceipt:
-      'చెల్లని రసీదు ఫైల్. JPEG, PNG, WebP లేదా PDF మాత్రమే అప్‌లోడ్ చేయండి.',
+    invalidSignatureImage: 'చెల్లని ఫైల్. అసలైన JPEG, PNG లేదా WebP ఫోటోలు మాత్రమే అనుమతించబడతాయి.',
+    invalidSignatureReceipt: 'చెల్లని రసీదు ఫైల్. JPEG, PNG, WebP లేదా PDF మాత్రమే అప్‌లోడ్ చేయండి.',
     tooLarge: 'ఫైల్ 5 MB కంటే పెద్దదిగా ఉంది. దయచేసి చిన్న ఫోటో ఎంచుకోండి.',
     maxFour: 'ఈ విభాగంలో గరిష్టంగా 4 ఫోటోలు మాత్రమే అప్‌లోడ్ చేయగలరు.',
   },
@@ -94,10 +90,10 @@ function hasLiveSupabaseStorage(): boolean {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   return Boolean(
     url &&
-      serviceKey &&
-      !url.includes('your-project-id') &&
-      !url.includes('example.supabase.co') &&
-      !serviceKey.includes('your-supabase-service-role-key'),
+    serviceKey &&
+    !url.includes('your-project-id') &&
+    !url.includes('example.supabase.co') &&
+    !serviceKey.includes('your-supabase-service-role-key'),
   );
 }
 
@@ -373,11 +369,7 @@ export function attachMediaToGrievance(params: {
   );
 
   if (existingForGrievance.length + params.mediaIds.length > MAX_PHOTOS_PER_KIND) {
-    throw new MediaServiceError(
-      400,
-      'MAX_PHOTOS_EXCEEDED',
-      LOCALIZED_MEDIA_ERRORS.en.maxFour,
-    );
+    throw new MediaServiceError(400, 'MAX_PHOTOS_EXCEEDED', LOCALIZED_MEDIA_ERRORS.en.maxFour);
   }
 
   const attached: StoredMediaObject[] = [];
@@ -485,7 +477,8 @@ export function canUserReadGrievanceMedia(
     if (user.role === 'officer' && user.level !== null && user.jurisdictionId) {
       const cat = FICTIONAL_CATEGORIES.find((c) => c.id === grievance.categoryId);
       const deptMatch = !user.departmentId || cat?.department_id === user.departmentId;
-      const levelMatch = user.level === grievance.currentLevel || user.officerId === grievance.currentOfficerId;
+      const levelMatch =
+        user.level === grievance.currentLevel || user.officerId === grievance.currentOfficerId;
       const jurMatch = isJurisdictionDescendant(
         user.jurisdictionId,
         grievance.jurisdictionId,

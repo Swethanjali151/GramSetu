@@ -16,15 +16,15 @@ Citizens in rural areas often do not know which department handles a broken hand
 
 All durations are stored in the Postgres `escalation_policies` table (`(category_id, level, sla_days, notes)`) and are editable per category by Department/Super Admins—never hardcoded.
 
-| Level | Authority Tier | Default SLA | Rationale |
-| --- | --- | --- | --- |
-| **1** | Village / Field Officer | **7 days** | Fast local inspection and quick repairs (handpumps, streetlights, potholes). |
-| **2** | Mandal / Block Supervisor | **7 days** | Intervenes when village staff lack equipment, spares, or coordination. |
-| **3** | District Officer | **7 days** | Allocates district budgets, contractors, or cross-mandal engineering teams. |
-| **4** | Head of Department (HoD) | **45 days** | Handles systemic tenders, policy exceptions, and major capital works. |
-| **5** | Minister's Office | **60 days** | Executive portfolio oversight when departmental resolution stalls. |
-| **6** | Chief Minister's Office | **30 days** | Final administrative review before public accountability disclosure. |
-| **7** | **`public_disclosure`** | After L6 | Listed on **Pending Too Long**; generates a factual media alert draft (human-approved by default). |
+| Level | Authority Tier            | Default SLA | Rationale                                                                                          |
+| ----- | ------------------------- | ----------- | -------------------------------------------------------------------------------------------------- |
+| **1** | Village / Field Officer   | **7 days**  | Fast local inspection and quick repairs (handpumps, streetlights, potholes).                       |
+| **2** | Mandal / Block Supervisor | **7 days**  | Intervenes when village staff lack equipment, spares, or coordination.                             |
+| **3** | District Officer          | **7 days**  | Allocates district budgets, contractors, or cross-mandal engineering teams.                        |
+| **4** | Head of Department (HoD)  | **45 days** | Handles systemic tenders, policy exceptions, and major capital works.                              |
+| **5** | Minister's Office         | **60 days** | Executive portfolio oversight when departmental resolution stalls.                                 |
+| **6** | Chief Minister's Office   | **30 days** | Final administrative review before public accountability disclosure.                               |
+| **7** | **`public_disclosure`**   | After L6    | Listed on **Pending Too Long**; generates a factual media alert draft (human-approved by default). |
 
 ---
 
@@ -34,5 +34,5 @@ All durations are stored in the Postgres `escalation_policies` table (`(category
 - **Department Admin Fallback**: If no officer row exists for the next level in a jurisdiction subtree, escalation falls back to the department's `dept_admin` so no complaint drops into a void.
 - **`need_info` SLA Pause**: When an officer requests clarification (`need_info`), `sla_paused_at` freezes the timer. When the citizen replies, `due_at` is extended by the exact paused duration.
 - **Resolution & 15-Day Reopen Window**: Any officer resolving a grievance stops escalation and notifies the citizen. Citizens can confirm (`closed`) or reopen within **15 days**—reopening restarts at the **current level** (not back to Level 1).
-- **Supporter Priority**: Duplicate complaints merged via *"Support this existing complaint"* increase `supporter_count`, raising batch escalation priority (`supporter_count DESC, due_at ASC`).
+- **Supporter Priority**: Duplicate complaints merged via _"Support this existing complaint"_ increase `supporter_count`, raising batch escalation priority (`supporter_count DESC, due_at ASC`).
 - **Moderation Safeguard**: Complaints flagged for abuse or spam are excluded from `Pending Too Long` and `media_alerts` until cleared by an admin.

@@ -54,7 +54,9 @@ export function getPublicEnv(source?: Record<string, string | undefined>): Publi
 
   const parsed = publicEnvSchema.safeParse(raw);
   if (!parsed.success) {
-    throw new Error(`Invalid public environment configuration: ${formatEnvErrors(parsed.error.issues)}`);
+    throw new Error(
+      `Invalid public environment configuration: ${formatEnvErrors(parsed.error.issues)}`,
+    );
   }
   return parsed.data;
 }
@@ -66,7 +68,9 @@ export function getPublicEnv(source?: Record<string, string | undefined>): Publi
 export function getServerEnv(source: Record<string, string | undefined> = process.env): ServerEnv {
   const parsed = serverEnvSchema.safeParse(source);
   if (!parsed.success) {
-    throw new Error(`Invalid server environment configuration: ${formatEnvErrors(parsed.error.issues)}`);
+    throw new Error(
+      `Invalid server environment configuration: ${formatEnvErrors(parsed.error.issues)}`,
+    );
   }
   return parsed.data;
 }

@@ -81,10 +81,7 @@ export function EmptyState({
 
 export function Skeleton({ className = '' }: { className?: string }) {
   return (
-    <div
-      aria-hidden="true"
-      className={`animate-pulse rounded-sm bg-subtle ${className}`.trim()}
-    />
+    <div aria-hidden="true" className={`animate-pulse rounded-sm bg-subtle ${className}`.trim()} />
   );
 }
 
@@ -101,7 +98,9 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
           const isLast = idx === items.length - 1;
           return (
             <li key={`${item.label}-${idx}`} className="flex items-center gap-1.5">
-              {idx > 0 ? <ChevronRight className="h-4 w-4 text-muted/70" aria-hidden="true" /> : null}
+              {idx > 0 ? (
+                <ChevronRight className="h-4 w-4 text-muted/70" aria-hidden="true" />
+              ) : null}
               {item.href && !isLast ? (
                 <Link href={item.href} className="ds-focus rounded-sm font-medium hover:text-ink">
                   {item.label}

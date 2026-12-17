@@ -6,8 +6,7 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
     'bg-brand text-brand-ink border border-transparent hover:bg-brand-hover active:translate-y-px shadow-sm',
   secondary:
     'bg-surface text-ink border border-line hover:bg-subtle active:translate-y-px shadow-sm',
-  ghost:
-    'bg-transparent text-ink border border-transparent hover:bg-subtle active:translate-y-px',
+  ghost: 'bg-transparent text-ink border border-transparent hover:bg-subtle active:translate-y-px',
   danger:
     'bg-danger text-white border border-transparent hover:opacity-90 active:translate-y-px shadow-sm',
 };

@@ -7,11 +7,7 @@ import { DEFAULT_LOCALE, isLocale } from '@/lib/i18n/locales';
 import { resolveSessionUser } from '@/server/auth-session';
 import { listVillages } from '@/server/grievance-repository';
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: { next?: string };
-}) {
+export default async function LoginPage({ searchParams }: { searchParams: { next?: string } }) {
   const user = await resolveSessionUser();
   if (user) {
     redirect(searchParams.next || getDashboardPathForRole(user.role));

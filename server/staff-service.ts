@@ -809,7 +809,11 @@ export function updateCategorySlaPolicy(
   const cat = FICTIONAL_CATEGORIES.find((c) => c.id === input.categoryId);
   if (!cat) throw new Error('Category not found');
 
-  if (actor.role === 'dept_admin' && actor.departmentId && actor.departmentId !== cat.department_id) {
+  if (
+    actor.role === 'dept_admin' &&
+    actor.departmentId &&
+    actor.departmentId !== cat.department_id
+  ) {
     throw new Error('Forbidden: category belongs to another department');
   }
 
@@ -857,7 +861,11 @@ export function computeOfficerPerformance(
 
   const metrics: OfficerPerformanceMetric[] = [];
   for (const off of FICTIONAL_OFFICERS) {
-    if (actor.role === 'dept_admin' && actor.departmentId && off.department_id !== actor.departmentId) {
+    if (
+      actor.role === 'dept_admin' &&
+      actor.departmentId &&
+      off.department_id !== actor.departmentId
+    ) {
       continue;
     }
 
@@ -916,12 +924,12 @@ export function computeSuperAdminAnalytics(
   assertAdminRole(actor, ['dept_admin', 'super_admin']);
 
   const all = Array.from(store.grievances.values());
-  const open = all.filter((g) => g.status === 'open' || g.status === 'in_progress' || g.status === 'need_info');
+  const open = all.filter(
+    (g) => g.status === 'open' || g.status === 'in_progress' || g.status === 'need_info',
+  );
   const resolved = all.filter(
     (g) =>
-      g.status === 'resolved' ||
-      g.status === 'resolved_payment_pending' ||
-      g.status === 'closed',
+      g.status === 'resolved' || g.status === 'resolved_payment_pending' || g.status === 'closed',
   );
   const disclosed = all.filter((g) => g.status === 'public_disclosure');
   const spendingByDepartment = computeDepartmentSpendingSummary(getGlobalCostStore(), all);
@@ -945,7 +953,9 @@ export function computeSuperAdminAnalytics(
       department_id: dept.id,
       department_name: dept.name_en,
       total: deptItems.length,
-      open: deptItems.filter((g) => g.status === 'open' || g.status === 'in_progress' || g.status === 'need_info').length,
+      open: deptItems.filter(
+        (g) => g.status === 'open' || g.status === 'in_progress' || g.status === 'need_info',
+      ).length,
       resolved: deptResolved.length,
       avg_resolution_days: avgRes,
     };

@@ -275,10 +275,7 @@ export function appendCostEntry(params: {
   });
 
   if (!parsed.success) {
-    throw new CostValidationError(
-      400,
-      parsed.error.issues[0]?.message ?? 'Invalid cost entry.',
-    );
+    throw new CostValidationError(400, parsed.error.issues[0]?.message ?? 'Invalid cost entry.');
   }
 
   const now = params.now ?? new Date();

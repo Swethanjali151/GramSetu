@@ -40,7 +40,12 @@ export function EscalationBridge({ palette }: EscalationBridgeProps) {
         const pos = curve.getPointAt(t);
         const tangent = curve.getTangentAt(t).normalize();
         const side = new THREE.Vector3().crossVectors(tangent, up).normalize();
-        pts.push(pos.clone().addScaledVector(side, lateralOffset).add(new THREE.Vector3(0, 0.08, 0)));
+        pts.push(
+          pos
+            .clone()
+            .addScaledVector(side, lateralOffset)
+            .add(new THREE.Vector3(0, 0.08, 0)),
+        );
       }
       return new THREE.CatmullRomCurve3(pts);
     };

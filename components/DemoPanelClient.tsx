@@ -80,7 +80,10 @@ export function DemoPanelClient() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Card padding="sm" className="flex flex-wrap items-center gap-3 border-warning/40 bg-warning-soft/30">
+      <Card
+        padding="sm"
+        className="flex flex-wrap items-center gap-3 border-warning/40 bg-warning-soft/30"
+      >
         <Button
           variant="primary"
           loading={busyAction === 'create_sample'}
@@ -204,7 +207,9 @@ export function DemoPanelClient() {
                 <div>
                   <dt className="text-xs font-medium text-muted">Status</dt>
                   <dd className="mt-1">
-                    <Badge tone={snapshot.grievance.status === 'public_disclosure' ? 'danger' : 'brand'}>
+                    <Badge
+                      tone={snapshot.grievance.status === 'public_disclosure' ? 'danger' : 'brand'}
+                    >
                       {snapshot.grievance.status}
                     </Badge>
                   </dd>

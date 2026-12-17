@@ -312,13 +312,17 @@ export function AdminDashboardClient({
       key: 'estimated',
       header: 'Estimated',
       align: 'right',
-      render: (row) => <span className="tabular-nums">{formatInrCurrency(row.total_estimated)}</span>,
+      render: (row) => (
+        <span className="tabular-nums">{formatInrCurrency(row.total_estimated)}</span>
+      ),
     },
     {
       key: 'sanctioned',
       header: 'Sanctioned',
       align: 'right',
-      render: (row) => <span className="tabular-nums">{formatInrCurrency(row.total_sanctioned)}</span>,
+      render: (row) => (
+        <span className="tabular-nums">{formatInrCurrency(row.total_sanctioned)}</span>
+      ),
     },
     {
       key: 'spent',
@@ -448,7 +452,10 @@ export function AdminDashboardClient({
             </a>
           </div>
 
-          <section aria-label="KPI summary" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <section
+            aria-label="KPI summary"
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
             <Card padding="sm">
               <div className="flex items-center justify-between text-muted">
                 <span className="text-sm font-medium">Total complaints</span>
@@ -635,11 +642,7 @@ export function AdminDashboardClient({
               placeholder="Explain why this complaint is being reassigned"
             />
 
-            <Button
-              type="submit"
-              variant="primary"
-              loading={busyAction === 'reassign'}
-            >
+            <Button type="submit" variant="primary" loading={busyAction === 'reassign'}>
               Reassign Complaint
             </Button>
           </form>
@@ -699,11 +702,7 @@ export function AdminDashboardClient({
               placeholder="Reason for updating SLA duration"
             />
 
-            <Button
-              type="submit"
-              variant="secondary"
-              loading={busyAction === 'sla'}
-            >
+            <Button type="submit" variant="secondary" loading={busyAction === 'sla'}>
               Save SLA Policy
             </Button>
           </form>

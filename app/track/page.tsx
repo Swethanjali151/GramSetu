@@ -1,11 +1,4 @@
-import {
-  CheckCircle2,
-  Clock,
-  IndianRupee,
-  Lock,
-  RotateCcw,
-  Search,
-} from 'lucide-react';
+import { CheckCircle2, Clock, IndianRupee, Lock, RotateCcw, Search } from 'lucide-react';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { BeforeAfterSlider } from '@/components/BeforeAfterSlider';
@@ -24,11 +17,7 @@ function getLocalizedCategory(g: PublicGrievanceView, locale: Locale): string {
   return g.category_name_en;
 }
 
-export default async function TrackPage({
-  searchParams,
-}: {
-  searchParams: { code?: string };
-}) {
+export default async function TrackPage({ searchParams }: { searchParams: { code?: string } }) {
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const t = await getTranslations('track');
@@ -100,7 +89,11 @@ export default async function TrackPage({
 
       {grievance ? (
         <div className="flex flex-col gap-6">
-          <Card padding="lg" aria-labelledby="status-summary-heading" className="flex flex-col gap-5">
+          <Card
+            padding="lg"
+            aria-labelledby="status-summary-heading"
+            className="flex flex-col gap-5"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 id="status-summary-heading" className="type-20 text-ink">
                 {t('summaryTitle')}
@@ -205,7 +198,10 @@ export default async function TrackPage({
               data-testid="public-cost-summary"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 id="cost-transparency-heading" className="type-20 flex items-center gap-2 text-ink">
+                <h2
+                  id="cost-transparency-heading"
+                  className="type-20 flex items-center gap-2 text-ink"
+                >
                   <IndianRupee className="h-5 w-5 text-brand" aria-hidden="true" />
                   <span>{tTransparency('costTitle')}</span>
                 </h2>
@@ -264,8 +260,7 @@ export default async function TrackPage({
               <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span>{tVerify('confirmedSuccess')}</span>
             </p>
-          ) : grievance.status === 'open' &&
-            grievance.events.some((e) => e.type === 'reopened') ? (
+          ) : grievance.status === 'open' && grievance.events.some((e) => e.type === 'reopened') ? (
             <p
               role="status"
               data-testid="citizen-reopened-banner"

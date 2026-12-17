@@ -9,17 +9,10 @@ import { staffErrorResponse } from '@/server/staff-api-helpers';
 import { resolveStaffActor } from '@/server/staff-auth';
 import { getAuthorizedGrievanceDetail, getStaffWorkspaceStore } from '@/server/staff-service';
 
-export async function GET(
-  _request: Request,
-  context: { params: { id: string } },
-) {
+export async function GET(_request: Request, context: { params: { id: string } }) {
   try {
     const actor = await resolveStaffActor();
-    const detail = getAuthorizedGrievanceDetail(
-      getStaffWorkspaceStore(),
-      actor,
-      context.params.id,
-    );
+    const detail = getAuthorizedGrievanceDetail(getStaffWorkspaceStore(), actor, context.params.id);
 
     const media = listMediaForGrievance(detail.item.id);
     const beforePhotos = [];

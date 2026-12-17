@@ -34,12 +34,7 @@ export const completeAuthSchema = z.object({
   phone: phoneSchema,
   phoneVerificationToken: z.string().min(10, 'Verified phone OTP token is required'),
   fullName: z.string().trim().min(2).max(120).optional(),
-  email: z
-    .string()
-    .trim()
-    .email('Invalid email address')
-    .optional()
-    .or(z.literal('')),
+  email: z.string().trim().email('Invalid email address').optional().or(z.literal('')),
   villageId: z.string().uuid().optional().nullable(),
   preferredLanguage: z.enum(SUPPORTED_LOCALES).default('en'),
   consentPublicIdentity: z.boolean().default(false),
@@ -109,10 +104,7 @@ export function hasLiveSupabaseAuthConfig(): boolean {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   return Boolean(
-    url &&
-      anonKey &&
-      !url.includes('your-project-id') &&
-      !url.includes('example.supabase.co'),
+    url && anonKey && !url.includes('your-project-id') && !url.includes('example.supabase.co'),
   );
 }
 
@@ -128,12 +120,18 @@ export async function completePhoneOtpAuth(
   const registry = getProfileRegistry();
 
   // Check if live Supabase Auth & Profiles should be used
-  if (hasLiveSupabaseAuthConfig() && process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.SUPABASE_SERVICE_ROLE_KEY.includes('your-supabase-service-role-key')) {
+  if (
+    hasLiveSupabaseAuthConfig() &&
+    process.env.SUPABASE_SERVICE_ROLE_KEY &&
+    !process.env.SUPABASE_SERVICE_ROLE_KEY.includes('your-supabase-service-role-key')
+  ) {
     try {
       const admin = createAdminSupabaseClient();
       const { data: existingProfile } = await admin
         .from('profiles')
-        .select('id, role, full_name, phone, email, village_jurisdiction_id, preferred_language, consent_public_identity')
+        .select(
+          'id, role, full_name, phone, email, village_jurisdiction_id, preferred_language, consent_public_identity',
+        )
         .eq('phone', input.phone)
         .maybeSingle();
 
@@ -281,7 +279,9 @@ export async function resolveSessionUser(): Promise<SessionUser | null> {
       if (user) {
         const { data: profile } = await supabase
           .from('profiles')
-          .select('id, role, full_name, phone, email, village_jurisdiction_id, preferred_language, consent_public_identity')
+          .select(
+            'id, role, full_name, phone, email, village_jurisdiction_id, preferred_language, consent_public_identity',
+          )
           .eq('id', user.id)
           .maybeSingle();
 

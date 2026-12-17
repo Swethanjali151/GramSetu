@@ -184,10 +184,10 @@ function hasLiveSupabaseConfig(): boolean {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   return Boolean(
     url &&
-      serviceKey &&
-      !url.includes('your-project-id') &&
-      !url.includes('example.supabase.co') &&
-      !serviceKey.includes('your-supabase-service-role-key'),
+    serviceKey &&
+    !url.includes('your-project-id') &&
+    !url.includes('example.supabase.co') &&
+    !serviceKey.includes('your-supabase-service-role-key'),
   );
 }
 
@@ -214,8 +214,7 @@ function getPrototypeStore(): PrototypeMemoryStore {
         status: sample.status,
         current_level: sample.current_level,
         current_officer_id: sample.current_officer_id,
-        officer_designation:
-          officer?.designation ?? 'Mandal Grievance Nodal Officer (Fictional)',
+        officer_designation: officer?.designation ?? 'Mandal Grievance Nodal Officer (Fictional)',
         level_entered_at: sample.level_entered_at,
         due_at: sample.due_at,
         sla_paused_at: sample.sla_paused_at,
@@ -312,8 +311,7 @@ export async function createCitizenGrievance(
   const category =
     FICTIONAL_CATEGORIES.find((c) => c.id === routing.category_id) ?? FICTIONAL_CATEGORIES[0]!;
   const officer = FICTIONAL_OFFICERS.find((o) => o.id === routing.assigned_officer_id);
-  const officerDesignation =
-    officer?.designation ?? 'Mandal Grievance Nodal Officer (Fictional)';
+  const officerDesignation = officer?.designation ?? 'Mandal Grievance Nodal Officer (Fictional)';
 
   const now = new Date();
   const slaDays = DEFAULT_LEVEL1_SLA_DAYS;
@@ -553,7 +551,11 @@ export async function buildGrievanceViewFromStored(
   const costStore = getGlobalCostStore();
   const costSummary = isResolvedLike ? (costStore.summaries.get(local.id) ?? null) : null;
   const costEntries =
-    isResolvedLike && (isOwner || viewer?.role === 'officer' || viewer?.role === 'dept_admin' || viewer?.role === 'super_admin')
+    isResolvedLike &&
+    (isOwner ||
+      viewer?.role === 'officer' ||
+      viewer?.role === 'dept_admin' ||
+      viewer?.role === 'super_admin')
       ? [...(costStore.entries.get(local.id) ?? [])]
       : [];
 
@@ -851,9 +853,7 @@ export async function verifyCitizenGrievanceResolution(params: {
         ...evt,
         grievance_id: staffRec.id,
         actor_id: params.citizen.id,
-        attachment_urls: params.reopenMediaId
-          ? [`/api/media/signed/${params.reopenMediaId}`]
-          : [],
+        attachment_urls: params.reopenMediaId ? [`/api/media/signed/${params.reopenMediaId}`] : [],
       });
     }
 
@@ -981,7 +981,9 @@ export function checkDuplicateCitizenGrievances(params: {
   const store = getPrototypeStore();
   return findDuplicateComplaints(
     params,
-    Array.from(store.grievances.values()).filter((g) => !isExcludedByModeration(g.moderation_status)),
+    Array.from(store.grievances.values()).filter(
+      (g) => !isExcludedByModeration(g.moderation_status),
+    ),
   );
 }
 

@@ -131,7 +131,8 @@ export function getTerrainHeight(x: number, z: number): number {
   const distStream = Math.abs(z - streamCenterZ);
   const streamCut = 0.65 * Math.exp(-(distStream * distStream) / 0.58);
 
-  const rawHeight = -1.55 + baseWaves * (1 - 0.55 * squareFlatten) + civicHill + westRidge - streamCut;
+  const rawHeight =
+    -1.55 + baseWaves * (1 - 0.55 * squareFlatten) + civicHill + westRidge - streamCut;
 
   // Smooth terrace plateau under the Civic Hall so its marble plinth sits flush
   const hallDistSq = dxHill * dxHill + dzHill * dzHill;

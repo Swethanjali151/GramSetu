@@ -1,13 +1,6 @@
 'use client';
 
-import {
-  CheckCircle2,
-  Clock,
-  Eye,
-  FileText,
-  GitMerge,
-  Wrench,
-} from 'lucide-react';
+import { CheckCircle2, Clock, Eye, FileText, GitMerge, Wrench } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Badge, Card } from '@/components/ui';
 
@@ -42,9 +35,7 @@ export function HowItWorksStepper() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-md bg-brand-soft text-brand">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="type-18 font-semibold text-ink">
-                  {t(`howSteps.${key}Title`)}
-                </h3>
+                <h3 className="type-18 font-semibold text-ink">{t(`howSteps.${key}Title`)}</h3>
                 <p className="type-14 text-muted">{t(`howSteps.${key}Desc`)}</p>
               </Card>
             </li>

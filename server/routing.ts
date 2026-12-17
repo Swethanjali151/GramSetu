@@ -132,11 +132,7 @@ function levenshtein(a: string, b: string): number {
     for (let j = 1; j <= blen; j++) {
       const temp = prev[j] ?? 0;
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      prev[j] = Math.min(
-        (prev[j] ?? 0) + 1,
-        (prev[j - 1] ?? 0) + 1,
-        currDiag + cost,
-      );
+      prev[j] = Math.min((prev[j] ?? 0) + 1, (prev[j - 1] ?? 0) + 1, currDiag + cost);
       currDiag = temp;
     }
   }
@@ -278,7 +274,11 @@ export function findLevel1Officer(
   departmentId: string,
   jurisdictions: RoutingJurisdiction[],
   officers: RoutingOfficer[],
-): { officer: RoutingOfficer | null; matchedJurisdiction: RoutingJurisdiction | null; hops: number } {
+): {
+  officer: RoutingOfficer | null;
+  matchedJurisdiction: RoutingJurisdiction | null;
+  hops: number;
+} {
   const jurisdictionMap = new Map(jurisdictions.map((j) => [j.id, j]));
   const visited = new Set<string>();
 
@@ -287,7 +287,7 @@ export function findLevel1Officer(
 
   while (currentId && !visited.has(currentId)) {
     visited.add(currentId);
-    const jurisdiction = jurisdictionMap.get(currentId) ?? null;
+    const jurisdiction: RoutingJurisdiction | null = jurisdictionMap.get(currentId) ?? null;
 
     const officer = officers.find(
       (o) => o.level === 1 && o.department_id === departmentId && o.jurisdiction_id === currentId,
@@ -377,7 +377,10 @@ export async function loadRoutingDataFromSupabase(): Promise<RoutingData> {
   const [catRes, jurRes, offRes] = await Promise.all([
     supabase.from('categories').select('id, department_id, name_en, name_te, name_hi, keywords'),
     supabase.from('jurisdictions').select('id, parent_id, type, name'),
-    supabase.from('officers').select('id, department_id, jurisdiction_id, level, designation').eq('level', 1),
+    supabase
+      .from('officers')
+      .select('id, department_id, jurisdiction_id, level, designation')
+      .eq('level', 1),
   ]);
 
   if (catRes.error) throw new Error(`Failed to load categories: ${catRes.error.message}`);

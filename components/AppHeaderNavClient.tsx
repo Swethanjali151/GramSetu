@@ -133,7 +133,10 @@ export function AppHeaderNavClient({
       {mobileMenuOpen ? (
         <div className="border-t border-line bg-surface px-4 py-4 shadow-md xl:hidden">
           <div className="mx-auto flex max-w-6xl flex-col gap-4">
-            <nav aria-label={`${appName} mobile menu`} className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+            <nav
+              aria-label={`${appName} mobile menu`}
+              className="grid grid-cols-1 gap-1.5 sm:grid-cols-2"
+            >
               {[...navLinks, { href: '/notifications', label: notificationsLabel }].map((link) => {
                 const active = pathname === link.href;
                 return (
@@ -142,9 +145,7 @@ export function AppHeaderNavClient({
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
                     className={`ds-focus flex min-h-[48px] items-center rounded-md px-3.5 py-2 text-sm font-medium ${
-                      active
-                        ? 'bg-brand-soft text-brand'
-                        : 'text-ink hover:bg-subtle'
+                      active ? 'bg-brand-soft text-brand' : 'text-ink hover:bg-subtle'
                     }`}
                   >
                     {link.label}

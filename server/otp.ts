@@ -34,7 +34,10 @@ export const otpRequestSchema = z.object({
 
 export const otpVerifySchema = z.object({
   phone: phoneSchema,
-  code: z.string().trim().regex(/^\d{6}$/, 'OTP must be a 6-digit code'),
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, 'OTP must be a 6-digit code'),
 });
 
 /**
@@ -104,7 +107,10 @@ export function signVerifiedPhoneToken(phone: string, now = new Date()): string 
   return `${Buffer.from(payload).toString('base64url')}.${sig}`;
 }
 
-export function verifyPhoneToken(token: string | undefined, maxAgeMs = 24 * 60 * 60 * 1000): string | null {
+export function verifyPhoneToken(
+  token: string | undefined,
+  maxAgeMs = 24 * 60 * 60 * 1000,
+): string | null {
   if (!token) return null;
   const dot = token.lastIndexOf('.');
   if (dot <= 0) return null;

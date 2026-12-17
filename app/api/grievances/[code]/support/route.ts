@@ -4,15 +4,15 @@ import { supportExistingCitizenGrievance } from '@/server/grievance-repository';
 import { getVerifiedPhoneFromCookies, verifyPhoneToken } from '@/server/otp';
 import { checkSameOriginCsrf } from '@/server/security';
 
-const codeParamSchema = z.string().trim().regex(/^GS-\d{4}-\d{6}$/i, 'Invalid complaint code');
+const codeParamSchema = z
+  .string()
+  .trim()
+  .regex(/^GS-\d{4}-\d{6}$/i, 'Invalid complaint code');
 const bodySchema = z.object({
   phone_verification_token: z.string().optional(),
 });
 
-export async function POST(
-  request: Request,
-  context: { params: { code: string } },
-) {
+export async function POST(request: Request, context: { params: { code: string } }) {
   const csrfError = checkSameOriginCsrf(request);
   if (csrfError) return csrfError;
 

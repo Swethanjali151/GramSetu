@@ -11,10 +11,7 @@ const verifySchema = z.object({
   reopenMediaId: z.string().uuid().optional().nullable(),
 });
 
-export async function POST(
-  request: Request,
-  context: { params: { code: string } },
-) {
+export async function POST(request: Request, context: { params: { code: string } }) {
   const csrfError = checkSameOriginCsrf(request);
   if (csrfError) return csrfError;
 

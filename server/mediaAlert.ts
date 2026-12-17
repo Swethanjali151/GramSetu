@@ -83,10 +83,7 @@ export interface MediaAlertStore {
 export class MediaAlertError extends Error {
   constructor(
     public readonly code:
-      | 'NOT_PUBLIC_DISCLOSURE'
-      | 'NOT_FOUND'
-      | 'RATE_LIMITED'
-      | 'MODERATION_EXCLUDED',
+      'NOT_PUBLIC_DISCLOSURE' | 'NOT_FOUND' | 'RATE_LIMITED' | 'MODERATION_EXCLUDED',
     message: string,
   ) {
     super(message);
@@ -276,8 +273,7 @@ export async function processPublicDisclosureMediaAlert(
   }
 
   const now = options.now ?? new Date();
-  const appUrl =
-    options.appUrl ?? process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
+  const appUrl = options.appUrl ?? process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
   const trackingUrl = `${appUrl.replace(/\/$/, '')}/track?code=${encodeURIComponent(input.publicCode)}`;
   const daysPending = Math.max(0, differenceInDays(now, input.filedAt));
 

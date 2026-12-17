@@ -109,9 +109,7 @@ export function ReportFlow({ locale, villages, currentUser }: ReportFlowProps) {
   const [gpsMessage, setGpsMessage] = useState<string>('');
   const [beforePhotos, setBeforePhotos] = useState<UploadedBeforePhoto[]>([]);
   const [uploadProgressPct, setUploadProgressPct] = useState<number | null>(null);
-  const [consentPublic, setConsentPublic] = useState(
-    currentUser?.consentPublicIdentity ?? false,
-  );
+  const [consentPublic, setConsentPublic] = useState(currentUser?.consentPublicIdentity ?? false);
   const [citizenName, setCitizenName] = useState(currentUser?.fullName ?? '');
 
   const hasVerifiedAccountPhone = Boolean(currentUser?.phone && currentUser.phone.length >= 10);
@@ -428,7 +426,9 @@ export function ReportFlow({ locale, villages, currentUser }: ReportFlowProps) {
             <dt className="type-12 font-semibold uppercase tracking-wider text-muted">
               {t('successDeadlineLabel')}
             </dt>
-            <dd className="type-18 mt-1 font-semibold text-ink tabular-nums">{formattedDeadline}</dd>
+            <dd className="type-18 mt-1 font-semibold text-ink tabular-nums">
+              {formattedDeadline}
+            </dd>
           </div>
           <div className="sm:col-span-2">
             <dt className="type-12 font-semibold uppercase tracking-wider text-muted">
@@ -693,7 +693,10 @@ export function ReportFlow({ locale, villages, currentUser }: ReportFlowProps) {
               {otpSent && !phoneVerificationToken ? (
                 <div className="flex flex-col gap-2">
                   {otpDemoHint ? (
-                    <p className="text-sm font-semibold text-brand tabular-nums" data-testid="otp-demo-hint">
+                    <p
+                      className="text-sm font-semibold text-brand tabular-nums"
+                      data-testid="otp-demo-hint"
+                    >
                       {t('otpDemoHint', { code: otpDemoHint })}
                     </p>
                   ) : null}
@@ -846,12 +849,7 @@ export function ReportFlow({ locale, villages, currentUser }: ReportFlowProps) {
             >
               {tCommon('back')}
             </Button>
-            <Button
-              size="lg"
-              loading={submitting}
-              className="flex-[2]"
-              onClick={handleSubmit}
-            >
+            <Button size="lg" loading={submitting} className="flex-[2]" onClick={handleSubmit}>
               {submitting ? t('submitting') : tCommon('submit')}
             </Button>
           </div>

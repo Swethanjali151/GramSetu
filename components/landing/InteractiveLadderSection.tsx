@@ -87,7 +87,9 @@ export function InteractiveLadderSection({ policyDurations }: InteractiveLadderS
               {t('simulateDaysLabel')}
             </label>
             <Badge tone="brand">
-              <span className="tabular-nums">{t('simulateDaysValue', { days: simulatedDays })}</span>
+              <span className="tabular-nums">
+                {t('simulateDaysValue', { days: simulatedDays })}
+              </span>
             </Badge>
           </div>
           <input
@@ -133,9 +135,7 @@ export function InteractiveLadderSection({ policyDurations }: InteractiveLadderS
                     <span
                       aria-hidden="true"
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-xs font-semibold tabular-nums ${
-                        item.isDisclosure
-                          ? 'bg-accent text-white'
-                          : 'bg-brand text-brand-ink'
+                        item.isDisclosure ? 'bg-accent text-white' : 'bg-brand text-brand-ink'
                       }`}
                     >
                       {item.isDisclosure ? '!' : `L${item.tier}`}

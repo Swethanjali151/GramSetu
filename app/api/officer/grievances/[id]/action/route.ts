@@ -10,10 +10,7 @@ import {
   performOfficerAction,
 } from '@/server/staff-service';
 
-export async function POST(
-  request: Request,
-  context: { params: { id: string } },
-) {
+export async function POST(request: Request, context: { params: { id: string } }) {
   const csrfError = checkSameOriginCsrf(request);
   if (csrfError) return csrfError;
 

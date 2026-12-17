@@ -15,7 +15,9 @@ function makeMinimalJpegWithExif(): Uint8Array {
   const exifPayload = Buffer.from('Exif\0\0GPSLatitude=16.5062,GPSLongitude=80.6480', 'ascii');
   const segLen = 2 + exifPayload.length;
   const header = Buffer.from([0xff, 0xd8, 0xff, 0xe1, (segLen >> 8) & 0xff, segLen & 0xff]);
-  const sosAndEoi = Buffer.from([0xff, 0xda, 0x00, 0x08, 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00, 0xff, 0xd9]);
+  const sosAndEoi = Buffer.from([
+    0xff, 0xda, 0x00, 0x08, 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00, 0xff, 0xd9,
+  ]);
   return new Uint8Array(Buffer.concat([header, exifPayload, sosAndEoi]));
 }
 
@@ -160,10 +162,13 @@ describe('Media upload security, magic bytes, EXIF stripping & signed URLs', () 
       departmentId: null,
       jurisdictionId: null,
       level: null,
+      exp: Date.now() + 60_000,
     };
 
     // Another citizen cannot read private photos
-    expect(canUserReadGrievanceMedia(otherCitizen, ctx, { allowPublicIfConsented: true })).toBe(false);
+    expect(canUserReadGrievanceMedia(otherCitizen, ctx, { allowPublicIfConsented: true })).toBe(
+      false,
+    );
     // Owner can always read
     expect(
       canUserReadGrievanceMedia({ ...otherCitizen, id: 'citizen-owner' }, ctx, {
@@ -174,10 +179,15 @@ describe('Media upload security, magic bytes, EXIF stripping & signed URLs', () 
     // Signed URLs expire cleanly
     const t0 = 1_700_000_000_000;
     const signed = signMediaAccessToken('photo-123', 60, t0);
-    expect(verifyMediaAccessToken('photo-123', String(signed.exp), signed.sig, t0 + 30_000).ok).toBe(
-      true,
+    expect(
+      verifyMediaAccessToken('photo-123', String(signed.exp), signed.sig, t0 + 30_000).ok,
+    ).toBe(true);
+    const expired = verifyMediaAccessToken(
+      'photo-123',
+      String(signed.exp),
+      signed.sig,
+      t0 + 61_000,
     );
-    const expired = verifyMediaAccessToken('photo-123', String(signed.exp), signed.sig, t0 + 61_000);
     expect(expired.ok).toBe(false);
     if (!expired.ok) {
       expect(expired.statusCode).toBe(410);

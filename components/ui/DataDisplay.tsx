@@ -135,9 +135,7 @@ export function Tabs({
             aria-selected={active}
             onClick={() => onChange(tab.id)}
             className={`ds-focus min-h-[40px] rounded-sm px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
-              active
-                ? 'bg-surface text-ink shadow-sm'
-                : 'text-muted hover:text-ink'
+              active ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'
             }`}
           >
             {tab.label}
@@ -167,7 +165,10 @@ export function Stepper({
           {currentStep}/{totalSteps}
         </span>
       </div>
-      <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${totalSteps}, minmax(0, 1fr))` }}>
+      <div
+        className="grid gap-2"
+        style={{ gridTemplateColumns: `repeat(${totalSteps}, minmax(0, 1fr))` }}
+      >
         {Array.from({ length: totalSteps }, (_, idx) => {
           const active = idx + 1 <= currentStep;
           return (

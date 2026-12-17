@@ -42,7 +42,11 @@ export function DemoStaffSwitcher({ currentRoleLabel, onSwitched }: DemoStaffSwi
   }
 
   return (
-    <Card padding="sm" aria-label="Demo staff role switcher" className="border-accent/50 bg-accent-soft/40">
+    <Card
+      padding="sm"
+      aria-label="Demo staff role switcher"
+      className="border-accent/50 bg-accent-soft/40"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
           <Shield className="h-4 w-4" aria-hidden="true" />

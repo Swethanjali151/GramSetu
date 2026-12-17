@@ -50,9 +50,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
       ref={ref}
       id={inputId}
       aria-invalid={error ? 'true' : undefined}
-      aria-describedby={
-        error ? `${inputId}-error` : helperText ? `${inputId}-help` : undefined
-      }
+      aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-help` : undefined}
       className={`${CONTROL_BASE} min-h-[48px] ${
         error ? 'border-danger focus:border-danger' : ''
       } ${className}`}

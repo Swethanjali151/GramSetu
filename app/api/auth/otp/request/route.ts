@@ -1,9 +1,6 @@
 import { NextResponse } from 'next/server';
 import { otpRequestSchema, requestPhoneOtp } from '@/server/otp';
-import {
-  getGlobalRateLimiter,
-  MAX_OTP_REQUESTS_PER_IP_PER_HOUR,
-} from '@/server/rateLimit';
+import { getGlobalRateLimiter, MAX_OTP_REQUESTS_PER_IP_PER_HOUR } from '@/server/rateLimit';
 import { checkSameOriginCsrf, getClientIp } from '@/server/security';
 
 export async function POST(request: Request) {

@@ -1,11 +1,4 @@
-import {
-  ArrowUpRight,
-  BarChart3,
-  FilePlus2,
-  Search,
-  ShieldAlert,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowUpRight, BarChart3, FilePlus2, Search, ShieldAlert, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Badge, Card } from '@/components/ui';
@@ -67,7 +60,11 @@ export async function LiveDemoSection() {
           {portals.map((item) => {
             const Icon = item.icon;
             return (
-              <Link key={item.href} href={item.href} className="ds-focus group block h-full rounded-lg">
+              <Link
+                key={item.href}
+                href={item.href}
+                className="ds-focus group block h-full rounded-lg"
+              >
                 <Card className="flex h-full flex-col justify-between gap-4 transition-all duration-150 group-hover:border-line-strong group-hover:shadow-md">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-md bg-brand-soft text-brand">

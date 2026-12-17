@@ -8,10 +8,7 @@ export type CitizenNotificationEvent =
   | 'citizen_resolved';
 
 export type OfficerNotificationEvent =
-  | 'officer_assigned'
-  | 'officer_reminder_50'
-  | 'officer_reminder_90'
-  | 'officer_escalated_to_you';
+  'officer_assigned' | 'officer_reminder_50' | 'officer_reminder_90' | 'officer_escalated_to_you';
 
 export type NotificationEventKind = CitizenNotificationEvent | OfficerNotificationEvent;
 

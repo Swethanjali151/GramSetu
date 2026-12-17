@@ -31,7 +31,9 @@ describe('Supabase migrations & RLS policy invariants', () => {
   });
 
   it('creates required indexes on grievances', () => {
-    expect(schemaSql).toContain('idx_grievances_status_due_at ON public.grievances (status, due_at)');
+    expect(schemaSql).toContain(
+      'idx_grievances_status_due_at ON public.grievances (status, due_at)',
+    );
     expect(schemaSql).toContain(
       'idx_grievances_current_officer_id ON public.grievances (current_officer_id)',
     );
@@ -54,7 +56,9 @@ describe('Supabase migrations & RLS policy invariants', () => {
 
   it('enforces append-only semantics on grievance_events', () => {
     expect(schemaSql).toContain('BEFORE UPDATE OR DELETE ON public.grievance_events');
-    expect(rlsSql).toContain('REVOKE UPDATE, DELETE ON public.grievance_events FROM anon, authenticated;');
+    expect(rlsSql).toContain(
+      'REVOKE UPDATE, DELETE ON public.grievance_events FROM anon, authenticated;',
+    );
     expect(rlsSql).not.toMatch(/ON public\.grievance_events[\s\S]{0,80}FOR (UPDATE|DELETE)/i);
   });
 

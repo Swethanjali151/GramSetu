@@ -76,7 +76,9 @@ export function DesignSystemShowcase() {
           <p className="type-24 text-ink">24px Card Header</p>
           <p className="type-20 text-ink">20px Subheading</p>
           <p className="type-18 text-ink">18px Lead Body (సమస్య వివరణ · समस्या विवरण)</p>
-          <p className="type-16 text-ink">16px Body Copy — 1.5 line height, 65ch max line length.</p>
+          <p className="type-16 text-ink">
+            16px Body Copy — 1.5 line height, 65ch max line length.
+          </p>
           <p className="type-14 text-muted">14px Helper / Label / Metadata</p>
           <p className="type-12 text-muted">12px Caption / Badge</p>
         </div>
@@ -192,7 +194,15 @@ export function DesignSystemShowcase() {
               key: 'status',
               header: 'Status',
               render: (r) => (
-                <Badge tone={r.status === 'Overdue' ? 'danger' : r.status === 'Resolved' ? 'success' : 'brand'}>
+                <Badge
+                  tone={
+                    r.status === 'Overdue'
+                      ? 'danger'
+                      : r.status === 'Resolved'
+                        ? 'success'
+                        : 'brand'
+                  }
+                >
                   {r.status}
                 </Badge>
               ),
@@ -216,7 +226,10 @@ export function DesignSystemShowcase() {
           title="No overdue works"
           description="All complaints in this mandal are within SLA windows."
           action={
-            <Button variant="secondary" leftIcon={<ShieldCheck className="h-4 w-4" aria-hidden="true" />}>
+            <Button
+              variant="secondary"
+              leftIcon={<ShieldCheck className="h-4 w-4" aria-hidden="true" />}
+            >
               View Escalation Ladder
             </Button>
           }

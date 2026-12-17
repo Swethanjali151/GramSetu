@@ -21,7 +21,8 @@ export async function POST(request: Request) {
     const fileEntry = formData.get('file');
     const kindRaw = String(formData.get('kind') ?? 'before');
     const grievanceIdRaw = formData.get('grievanceId');
-    const grievanceId = typeof grievanceIdRaw === 'string' && grievanceIdRaw ? grievanceIdRaw : null;
+    const grievanceId =
+      typeof grievanceIdRaw === 'string' && grievanceIdRaw ? grievanceIdRaw : null;
     const rawLocale = String(formData.get('locale') ?? user.preferredLanguage ?? DEFAULT_LOCALE);
     const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
 
